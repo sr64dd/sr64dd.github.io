@@ -173,15 +173,15 @@
 
 /* Character Bios */
 .contentaero {
-    border-image: url(backgrounds/border3aero.webp) 16;
-    background-image: none;
+    border-image: url(backgrounds/border3char.webp) 16;
+    background-image: url(backgrounds/bodycharbios.webp);
     background-color: black;
 }
 
 .marqaero {
-    border-image: url(backgrounds/border4aero.webp) 16;
-    background-image: url(backgrounds/marqueeaero.webp);
-    color: rgb(255, 255, 255);
+    border-image: url(backgrounds/border4char.webp) 16;
+    background-image: url(backgrounds/marqueechar.webp);
+    color: rgb(228, 5, 5);
     text-shadow: 0px 0px 8px #ff0202;
 }
 
@@ -216,12 +216,20 @@
     color: rgb(196, 255, 235);
 }
 
+.trophies:link {
+    color: rgb(255, 216, 131);
+}
+
 .texta:visited {
     color: rgb(179, 223, 130);
 }
 
 .section:visited {
     color: rgb(196, 255, 235);
+}
+
+.trophies:visited {
+    color: rgb(255, 216, 131);
 }
 
 .texta:hover {
