@@ -32,6 +32,13 @@ document.querySelectorAll(".tooltip-link").forEach(link => {
             case "meta":
                 tooltipDescription.textContent = "Meta (Ad/Tv Program)";
                 break;
+                /* Non Animation Related */
+            case "archive":
+                tooltipDescription.textContent = "Internet Archive Link";
+                break;
+            case "copy":
+                tooltipDescription.textContent = "Click to copy this as an HTML element!";
+                break;
             default:
                 tooltipDescription.textContent = datadesc;
                 break;

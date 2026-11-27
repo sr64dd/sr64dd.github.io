@@ -21,8 +21,33 @@
         .eightyeightthirtyone {
             filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5))
         }
+        .eightyeightthirtyoneON {
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1))
+        }
 
-        
+        #tooltip {
+            position: fixed;
+            background-image: linear-gradient(#054955,#064446,#053827,#03291c);
+            border: 2px solid rgb(255, 255, 255);
+            padding: 7px;
+            width: fit-content;
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 12px;
+        }
+
+        #tooltip div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #tooltip p {
+            margin: 5px 0 0;
+            line-height: 1.3;
+        }
     </style>
 </head>
 <body>
@@ -52,7 +77,7 @@
                     <br>
                     <li><a href="https://bartbash.com/" class="texta game"><i>Bart Bash</i></a> - possibly the best game ever.</li>
                     <li><a href="https://unsweeetened.com/old-sweeet-com-3d-wallpapers/" class="texta artist"><i>Unsweeetened</i></a> - revived old school south park wallpapers and renders.</li>
-                    <li><a href="https://web.archive.org/web/20000229060139/http://www.sweeet.com/" class="texta artist"><i>Sweeet.com via Wayback Machine</i></a> - og site that hosted a shit ton of south park content.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20000229060139/http://www.sweeet.com/" class="texta artist"><i>Sweeet.com</i></a> - og site that hosted a shit ton of south park content.</li>
                     <li><a href="https://guyhilism.neocities.org/" class="texta artist"><i>Guyhilism</i></a> - insanely awesome art site.</li>
                     <li><a href="https://spinebreaker.nekoweb.org/" class="texta artist"><i>Spinebreaker</i></a> - another incredible website.</li>
                     <li><a href="https://www.artsforge.com/jan/ternald.html" class="texta artist"><i>Jan Ternald's</i></a> - old super detailed bryce artist.</li>
@@ -62,9 +87,9 @@
                     <li><a href="https://thewebsiteisdown.com/" class="texta artist"><i>The Website is Down</i></a> - awesome web series!</li>
                     <li><a href="https://eyebalm.com/home.html" class="texta artist"><i>Eyebalm</i></a> - incredible Bryce and fractals artists.</li>
                     <li><a href="https://www.stagelight.se/3dweb/index.html" class="texta artist"><i>Stagelight 3D Art Works</i></a> - another incredible Bryce artist.</li>
-                    <li><a href="https://web.archive.org/web/20020806202924/http://telias.free.fr/index.html" class="texta artist"><i>Free the Models</i></a> - super surreal site with free textures and bryce galleries.</li>
-                    <li><a href="https://web.archive.org/web/20020924014632/http://3dvisions.de/" class="texta artist"><i>3Dvisions</i></a> - immersive site with even more cool art.</li>
-                    <li><a href="https://web.archive.org/web/20050907195051/http://members.aol.com/gregjams/Bryce3D/Bryce3D.html" class="texta artist"><i>Dr Bob's Bryce 3D movies</i></a> - even more surreal bryce art and animations.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020806202924/http://telias.free.fr/index.html" class="texta artist"><i>Free the Models</i></a> - super surreal site with free textures and bryce galleries.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020924014632/http://3dvisions.de/" class="texta artist"><i>3Dvisions</i></a> - immersive site with even more cool art.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20050907195051/http://members.aol.com/gregjams/Bryce3D/Bryce3D.html" class="texta artist"><i>Dr Bob's Bryce 3D movies</i></a> - even more surreal bryce art and animations.</li>
                     <br>
                     <li><a href="https://skins.webamp.org/" class="texta"><i>Winamp Museum</i></a> - collection of winamp themes.</li>
                     <li><a href="https://88x31.nl/" class="texta"><i>88x31 Collection</i></a> - bunch of images like the one at the end of this page.</li>
@@ -72,7 +97,7 @@
                     <li><a href="https://incr.easrng.net/" class="texta"><i>increment</i></a> - cool interactive 88x31 badge.</li>
                     <br>
                     <li><a href="https://www.nonograms.org/" class="texta game"><i>nonograms.org</i></a> - huge community of nonogram-loving puzzle enthusiasts.</li>
-                    <li><a href="https://web.archive.org/web/20020926210834/http://www.brycevirtual.de/" class="texta artist"><i>Bryce Virtual</i></a> - huge Bryce 3d community web ring.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020926210834/http://www.brycevirtual.de/" class="texta artist"><i>Bryce Virtual</i></a> - huge Bryce 3d community web ring.</li>
                     
                 </ul>
                 <!-- 88x31 -->
@@ -97,11 +122,20 @@
                 <!-- my 88x31 -->
                 <div style="text-align: center;">
                     <a href="https://sr64dd.github.io" title="Cruising the Canyon">
-                        <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif" class="eightyeightthirtyone">
+                        <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif" class="eightyeightthirtyone" id="88x31_ctc1">
+                    </a>
+                    <a onmouseenter="glow88x31('88x31_ctc1', 1)" onmouseleave="glow88x31('88x31_ctc1', 0)" onclick="copyToClipboard('ctc1')">
+                        <img class="tooltip-link" data-description="copy" src="assets/icons/copyhtml.webp" width="16px" height="16px">
                     </a>
                 </div>
             </div>
         </main>
+    </div>
+    <div id="tooltip">
+        <img id="tooltip-image" src="" alt="">
+        <div>
+            <p id="tooltip-description"></p>
+        </div>
     </div>
 </body>
 
@@ -111,10 +145,32 @@
 var safeMarquee = false
 var includeMusicPlayer = true
 
+function glow88x31(element, state) {
+    let selectedElement = document.getElementById(element)
+    if (state) {
+        selectedElement.className = "eightyeightthirtyoneON"
+    }
+    else {
+        selectedElement.className = "eightyeightthirtyone"
+    }
+}
+
+function copyToClipboard(element) {
+    if (element == "ctc1") {
+        navigator.clipboard.writeText(`<a href="https://sr64dd.github.io" title="Cruising the Canyon">
+                        <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif">
+                    </a>`);
+    }
+}
+
 </script>
 <script src="assets/marqueelogic.js"></script>
 <script src="assets/sidebarcomponent.js"></script>
 <script src="assets/musicplayerlogic.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
-
+<script src="assets/popup.js"></script>
 </html>
+
+<!--
+For Internet Archive <img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px">
+-->
