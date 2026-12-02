@@ -1,3 +1,31 @@
+/* Link Buttons */
+.spec {
+    background-image: url(interactive/linkctc.webp); 
+    color: rgb(221, 205, 192);
+}
+
+.sr64ddlink {
+    background-image: url(interactive/linkctc.webp); 
+    color: rgb(221, 205, 192);
+}
+
+
+.credbutton {
+    background-image: url(interactive/linkcredit.webp); 
+    color: rgb(221, 245, 255);
+}
+
+.christmasred {
+    background-image: url(christmas/linkchristmasred.webp); 
+    color: rgb(255, 221, 221);
+}
+
+.christmasgreen {
+    background-image: url(christmas/linkchristmasgreen.webp); 
+    color: rgb(225, 255, 221);
+}
+
+
 /* Credits */
 .contentalt {
     border-image: url(backgrounds/bordertest3alt.webp) 16;

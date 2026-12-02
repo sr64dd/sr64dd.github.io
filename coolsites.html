@@ -127,6 +127,13 @@
                     <a onmouseenter="glow88x31('88x31_ctc1', 1)" onmouseleave="glow88x31('88x31_ctc1', 0)" onclick="copyToClipboard('ctc1')">
                         <img class="tooltip-link" data-description="copy" src="assets/icons/copyhtml.webp" width="16px" height="16px">
                     </a>
+
+                    <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/ilovechristmas88x31.gif" class="eightyeightthirtyone" id="88x31_iluvchristmas">
+                    <a onmouseenter="glow88x31('88x31_iluvchristmas', 1)" 
+                    onmouseleave="glow88x31('88x31_iluvchristmas', 0)" 
+                    onclick="copyToClipboard('iluvchristmas')">
+                        <img class="tooltip-link" data-description="copy" src="assets/icons/copyhtml.webp" width="16px" height="16px">
+                    </a>
                 </div>
             </div>
         </main>
@@ -156,10 +163,14 @@ function glow88x31(element, state) {
 }
 
 function copyToClipboard(element) {
-    if (element == "ctc1") {
-        navigator.clipboard.writeText(`<a href="https://sr64dd.github.io" title="Cruising the Canyon">
+    switch (element) {
+        case "ctc1":
+            navigator.clipboard.writeText(`<a href="https://sr64dd.github.io" title="Cruising the Canyon">
                         <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif">
                     </a>`);
+            break;
+        case "iluvchristmas":
+            navigator.clipboard.writeText(`<img src="assets/eightyeightthirtyone/ilovechristmas88x31.gif" class="eightyeightthirtyone" id="88x31_iluvchristmas">`);
     }
 }
 

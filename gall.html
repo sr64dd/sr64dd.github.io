@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/altpagestyles.css">
@@ -17,8 +23,105 @@
             flex-direction: column;
         }
 
-        .newimg {
+        .framedpicture {
             padding-bottom: 4px;
+        }
+
+        .content {
+            height: 430px;
+            min-height: 400px;
+            background-image: url(assets/backgrounds/gallerybg.webp);
+        }
+
+        .gallery {
+            height: 300px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+            display: flex;
+            flex-wrap: nowrap;
+            position: relative;
+            margin-top: 40px;
+            padding-bottom: 86px;
+            align-items: flex-start;
+            align-items: center;
+            -webkit-mask-image: linear-gradient(to right, transparent, black, black, black, black, black, black, black, black, black, black, black, black, black, transparent);
+            mask-image: linear-gradient(to right, transparent, black, black, black, black, black, black, black, black, black, black, black, black, black, transparent);
+        }
+
+        .gallery::-webkit-scrollbar {
+            width: 32px;
+            height: 24px;
+            background: transparent;
+        }
+
+        .gallery::-webkit-scrollbar-track,
+        .gallery::-webkit-scrollbar-track-piece,
+        .gallery::-webkit-scrollbar-corner {
+            background: transparent;
+            border: none;
+        }
+
+        .gallery::-webkit-scrollbar-thumb {
+            border-style: solid;
+            border-color: transparent;
+            background-clip: padding-box;
+            border-width: 32px; 
+            width: 34px;
+            height: 26px;
+            border-image-source: url('assets/scrollbar/scrollthumbgallery.webp');
+            border-image-slice: 13 fill;
+            border-image-repeat: stretch; 
+        }
+
+        .gallery::-webkit-scrollbar-thumb:hover {
+            border-image-source: url('assets/scrollbar/scrollthumbgalleryhover.webp');
+        }
+
+        .framedpicture {
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
+            border: 10px solid transparent;
+            border-image: url(assets/backgrounds/paintingborder.webp) 10;
+            flex-shrink: 0;
+            width: auto;
+            height: auto;
+            box-sizing: border-box;
+            margin-left: 44px;
+            max-height: 250px;
+            padding: 0;
+        }
+
+        .framedmulti {
+            border-image: url(assets/backgrounds/goldpaintingborder.webp) 10;
+        }
+
+        .picture {
+            flex-shrink: 0;
+            width: auto;
+            height: auto;
+            box-sizing: border-box;
+            margin-left: 44px;
+            margin-top: 70px;
+        }
+
+        .picturedesc {
+            width: 700px;
+            position: absolute;
+            text-align: center;
+            left: 40px;
+            color: rgb(216, 176, 131);
+            top: 416px;
+        }
+
+        .picturesign {
+            max-height: 300px;
+            min-width: 500px;
+            text-align: center;
+            color: rgb(216, 176, 131);
+            padding-left: 40px;
+            padding-top: 20px;
+            font-size: 16px;
         }
     </style>
 </head>
@@ -38,50 +141,192 @@
                 </div>
             </div>
             <div id="content" class="content contentgall">
-                <div style="font-size: 24px; padding-top: 10px;"><b>Render Gallery</b></div>
-                <div>Moving all of my renders to this page will take a fair bit of time (my renders folder has over 1000 items! I'd quicker pick every shred of grass in my backyard than have to sift through all of that.), so occasionally I'll add my renders here in chronological order.<br><br> And to make up for the slow addition of images and low quality of previews, I'll also add wallpaper versions of these render for your computer!<br><br>Also, a lot of these first renders are from the original superrender64 account. Since that account is now deleted this is super EXCLUSIVE stuff (lowkey. niche, even)!</div><br>
-                
-                <!-- Insert new batch here, not at the end. -->
-                <div style="display: flex;">
-                    <div class="stackers" style="padding: 4px; padding-left: 20px; ">
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/celeb.webm"></video>
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/side.webm"></video>
-                        <img class="newimg" src="assets/gallery/finalpool.webp" draggable="false">
-                        <img class="newimg" src="assets/gallery/cup.webp" draggable="false">
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/piperoom.webm"></video>
-                        <img class="newimg" src="assets/gallery/slime.webp" draggable="false">
-                        <img class="newimg" src="assets/gallery/rendergardenold.webp" draggable="false">
-                    </div>
-                    <div class="stackers">
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/booth.webm"></video>
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/scenus.webm"></video>
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/rehash.webm"></video>
-                        <video class="newimg" autoplay loop muted playsinline src="assets/gallery/synk.webm"></video>
-                        <img class="newimg" src="assets/gallery/eclipse.webp" draggable="false">
-                        <img class="newimg" src="assets/gallery/pipes.webp" draggable="false">
-                    </div>
-                </div>
-                <div class="logo"><a class="dead" style="padding-top: 8px;">These ones have no download >:)</a></div><br>
-                <br>
+                <div id="gallery" class="gallery">
 
-                <div style="padding-left: 20px; ">
-                    <img style="padding-right: 4px;" src="assets/gallery/floatingcity.webp" width="350px" height="350px" draggable="false"><img src="assets/gallery/tropideco.webp" width="350px" height="350px" draggable="false">
-                    <img style="padding-right: 4px;" src="assets/gallery/coolabstract.webp" width="350px" height="197px" draggable="false"><img src="assets/gallery/vinyl.webp" width="350px" height="197px" draggable="false">
-                </div>
-                <div class="logo"><a class="texta artist" style="padding-top: 8px;" href="https://github.com/sr64dd/sr64dd.github.io/releases/download/Wallpapers/sr64dd.Wallpapers.2.zip">^^^ Download these as wallpapers! (7.25 MB) ^^^</a></div><br>
+                    <!-- Post CTC -->
+                    <div class="picturesign">Welcome to my Gallery! This is a collection of all of my art from both my superrender64dd account and the original superrender64 account. The art is somewhat ordered from newest to oldest, and the quality kind of fluctuates a lot, especially near the end. <br><br> As standalone art, some of these I'm not pleased with, but as stepping stones in my progress to get better they all deserve recognition. <br><br>I'd recommend clicking with the mousewheel over the gallery and moving your mouse to navigate. Or you can Shift-Scroll to navigate too. There is a scrollbar at the bottom but it's super tiny...</div>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillarguide.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Standing Strong and Loving')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/plant.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Olive Emporium Crisis')" class="framedpicture" src="assets/gallery/scripture.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Super Vine Offensive')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/supervine.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Render Garden Game Cover')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/render garden game.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Assortment of Everyday Items')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/retrospec.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Period 6 Renders')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/yoyoyo.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Steal the Saltwater')" class="framedpicture" src="assets/gallery/dock.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Keys and Thank You')" class="framedpicture" src="assets/gallery/organ2.webp" draggable="false">
 
-                <div style="padding-left: 20px; ">
-                    <img style="padding-right: 4px;" src="assets/gallery/afternoonazure.webp" width="350px" height="197px" draggable="false"><img src="assets/gallery/bathroomsystem.webp" width="350px" height="197px" draggable="false">
-                    <img style="padding-right: 4px;" src="assets/gallery/galacticturnover.webp" width="350px" height="197px" draggable="false"><img src="assets/gallery/romanticglasspillars.webp" width="350px" height="197px" draggable="false">
-                    <img style="padding-right: 4px;" src="assets/gallery/lonerland.webp" width="350px" height="197px" draggable="false"><img src="assets/gallery/natureshell.webp" width="350px" height="197px" draggable="false">
+                    <!-- Post Break 2 (Periodic) -->
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Molten Pressure Test')" class="framedpicture" src="assets/gallery/flaming.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Sand Siege')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/ultra retro.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Super Rendered 64')" class="framedpicture" src="assets/gallery/supermariorender64.webp" draggable="false">
+                    <video onmouseenter="changeDesc('Angles for <a class=\'texta\' href=\'https:\\\\www.instagram.com\\p\\DY8ZfpESavm\\\'>this collaboration</a> with <a class=\'texta\' href=\'https:\\\\www.instagram.com\\silver1tb\'>silver1tb</a>')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/junglehouse.webm"></video>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplant.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(1) Fractal Dollar Tracing')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/fractal.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(2) Fractal Demo Renders')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/period2.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Poolseye!')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/lego.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Post-Ride Render Dump')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/dump.webm"></video>
+                    <img style="margin-top: 160px;" class="picture" src="assets/backgrounds/gallerycomputermetaballs.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Tracks to Fractal Lands')" class="framedpicture" src="assets/gallery/train.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Molten Lux Checkpoint')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/temple.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Guppies and Greens')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/fishtank.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Super Sketchbook 64')" class="framedpicture" src="assets/gallery/notebookfinal.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Mirror of Decay')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/retrus.webm"></video>
+                    <img class="picture" src="assets/backgrounds/framedperlinbg.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('A Lazy Dose of Soup')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/soop.webm"></video>
+
+                    <!-- Post Break 1 (Window) -->
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Period 4 Renders')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/periodic.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Secluded Sanctuary')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/bonzai.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Torrurium')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/vinedonut.webm"></video>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplantpoppy.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Melodic Monolith')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/animusic.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Solar Sigil Station')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/palace.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Aerostruct')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/glass.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Intersub Sights')" class="framedpicture" src="assets/gallery/subway.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Optics')" class="framedpicture" src="assets/gallery/optics16by9.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Céu')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/clouds.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Hilbert\'s Leisure Centre')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/funkypool.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Burning on the Edge')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/cards.webm"></video>
+                    <img style="margin-top: 160px;" class="picture" src="assets/backgrounds/gallerycomputermetaballs.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Parade 98 (or Floats)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/floats.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('HSAWV')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/rainbow saw.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Star Saga')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/starchild.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Import Export Monolith')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/portoflio.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Sweet Talk')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/yogurt.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Unit 64')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/flying away.webm"></video>
+                    <a href="brycestuff.html"><img style="margin-top: 73px;" class="picture" src="assets/backgrounds/gallerygiftshop.webp" draggable="false"></a>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(1) Stranded')" class="framedpicture" src="assets/gallery/house.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(2) Destiny')" class="framedpicture" src="assets/gallery/path.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(3) Atomsquared')" class="framedpicture" src="assets/gallery/atom.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(4) The Cache')" class="framedpicture" src="assets/gallery/files.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(5) A Mess')" class="framedpicture" src="assets/gallery/splotchesz.webp" draggable="false">
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillar.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Pipe Dream Bathroom')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/dreambathroom.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Utopium')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/abstract.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Made of Man')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/wall.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Negative')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/negative.webm"></video>
+                    <img class="picture" src="assets/backgrounds/galleryfractals.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Strikeout')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/bat.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Chthonic Tonics')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/spookybar.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Chrome Come Back (or Return of the Chrome Hanger)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/clothesline.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Abandoned Promise')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/natural.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Fluvial Ice Spiral')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/fishy.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Mirror Monger')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/icy.webm"></video>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplant.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('KRNL.TV')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/krnltv.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Mega Marble Marathon (inspired by Hamsterball)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/marble.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Subcommon Landing Zone')" class="framedpicture" src="assets/gallery/elevator.webp" draggable="false">
+
+                    <!-- Post SR64DD -->
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Bitter Proximity')" class="framedpicture" src="assets/gallery/window.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Jamiroquai Single Cover Ideas')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/jamiroquai.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Weathered Waits (or Desert Lounge)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/desert.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Hub Nebula')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/retrohangout.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Nukes (Nuke, Aero Nuke, Metal Nuke)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/nuke.webm"></video>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplantpoppy.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Key Oasis')" class="framedpicture" src="assets/gallery/keyboard.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Mental, Physical, and Social Martinifestation')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/martini.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Unfinished (Glacier \'99, Seraspecs, and Steampunk Travels)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/unfinished.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Dream Retreat')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/pantry.webm"></video>
+
+                    <!-- Post DD Foreshadowing -->
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Eclipse')" class="framedpicture" src="assets/gallery/eclipse.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Nuclear 3D Pipe Maintainence')" class="framedpicture" src="assets/gallery/pipes.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Integrated Render Garden')" class="framedpicture" src="assets/gallery/rendergardenold.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Factory Tour')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/factory.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Brain Riders Assets')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/brainriders.webm"></video>
+                    <img style="margin-top: 381px;" class="picture" src="assets/backgrounds/gallerymousehole.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Celebrations 100')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/celeb.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Supah Chic Store')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/side.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Party\'s End (or Final Pool)')" class="framedpicture" src="assets/gallery/finalpool.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Lower Root Locker Room')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/starman.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Desynkronized')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/synk.webm"></video>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillar.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Task Juggler')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/rehash.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('ReggieBooth')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/booth.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('The Calmest Part of Travelling')" class="framedpicture" src="assets/gallery/airport lounge16by9.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(1) Super Discography 64')" class="framedpicture" src="assets/gallery/vinyl.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(2) Album Covers from Super Discography 64')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/albumcovers.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Starman')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/starman.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Scenus (or The Ultimate Bomb)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/scenus.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Tropical Dusk')" class="framedpicture" src="assets/gallery/tropideco.webp" draggable="false">
+                    
+                    <!-- Post Character Animations -->
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Calculator\'s Friend')" class="framedpicture" src="assets/gallery/calculator.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Mario Wings on the Rainbow')" class="framedpicture" src="assets/gallery/marioovertherainbow.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Trusty Wing Cap')" class="framedpicture" src="assets/gallery/wingcap.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Banal Abode')" class="framedpicture" src="assets/gallery/office.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Leaning')" class="framedpicture" src="assets/gallery/cup.webp" draggable="false">
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplant.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Sands of Time')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/sandsoftime.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('AI Mario 64 Desynthesized')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/ai mario.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Realistism')" class="framedpicture" src="assets/gallery/realistism (1).webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Amethyst')" class="framedpicture" src="assets/gallery/amethist.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Bryce Painter 3D Concepts')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/brycepainter.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Creepy Ant Statue')" class="framedpicture" src="assets/gallery/creepy.webp" draggable="false">
+                    <img style="margin-top: 160px;" class="picture" src="assets/backgrounds/gallerycomputermetaballs.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Brick')" class="framedpicture" src="assets/gallery/brick.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Ruling in a Fraction of the World')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/riafotw.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Jamie Lane')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/orangebridge.webm"></video>
+                    <img class="picture" src="assets/backgrounds/galleryfractals.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Delightful')" class="framedpicture" src="assets/gallery/lunceh.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Superspace Light Show')" class="framedpicture" src="assets/gallery/space.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Unsettling Rig')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/creepyguy.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('CHOW DOWN!!!')" class="framedpicture" src="assets/gallery/chowdown.webp" draggable="false">
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillar.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Supreno Jamboree')" class="framedpicture" src="assets/gallery/bbq.webp" draggable="false">
+
+                    <!-- Post OG CTC -->
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Sleeping Tree on HDRI')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/hdritree.webm"></video>
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Vinestone on HDRI')" class="framedpicture" src="assets/gallery/vinestone.webp" draggable="false">
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplantpoppy.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Set the Scene')" class="framedpicture" src="assets/gallery/setthescene.webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(1) Assortment of Legacy Cruising the Canyon Art (Headers)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/ctcheaders.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(2) Assortment of Legacy Cruising the Canyon Art (Suprenos!)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/suprenos.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(3) Assortment of more Legacy Cruising the Canyon Art (Tall)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/tall clip art.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('(4) Assortment of even more Legacy Cruising the Canyon Art (Wide)')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/wide clip art.webm"></video>
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Relaxation 64, Reminiscing 64')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/sm64first.webm"></video>
+                    <a href="brycestuff.html"><img style="margin-top: 73px;" class="picture" src="assets/backgrounds/gallerygiftshop.webp" draggable="false"></a>
+                    <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/galleryplant.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Blood, Sweat, and Bogo')" class="framedpicture" src="assets/gallery/blood.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Poker Night in the Skies')" class="framedpicture" src="assets/gallery/pokernight.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Slime Junction Cover')" class="framedpicture" src="assets/gallery/slime.webp" draggable="false">
+
+                    <!-- OG SR64 -->
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Navy Reserve')" class="framedpicture" src="assets/gallery/og wide (1).webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Dull Oasis')" class="framedpicture" src="assets/gallery/og wide (4).webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Secret in the Sand')" class="framedpicture" src="assets/gallery/og wide (2).webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Chrome Hanger')" class="framedpicture" src="assets/gallery/og wide (3).webp" draggable="false">
+                    <video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Error Splashes')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/error messages.webm"></video>
+                    <img class="picture" src="assets/backgrounds/framedperlinbg.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Copper Torus Pole')" class="framedpicture" src="assets/gallery/coppertoruspole.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('The Middle of the End')" class="framedpicture" src="assets/gallery/themiddleoftheend.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Buoyant Pillar')" class="framedpicture" src="assets/gallery/bouyantpillar.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Romantic Glass Pillars')" class="framedpicture" src="assets/gallery/romanticglasspillars.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(1) Loner Land')" class="framedpicture" src="assets/gallery/lonerland.webp" draggable="false">
+                    <img style="margin-top: 160px;" class="picture" src="assets/backgrounds/gallerycomputermetaballs.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('(2) Nature\'s Hell')" class="framedpicture" src="assets/gallery/natureshell.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Galactic Turnover')" class="framedpicture" src="assets/gallery/vinyl.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Bathroom System')" class="framedpicture" src="assets/gallery/bathroomsystem.webp" draggable="false">
+                    <img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Afternoon Azure')" class="framedpicture" src="assets/gallery/afternoonazure.webp" draggable="false">
+
+                    <img style="margin-top: 160px;" class="picture" src="assets/backgrounds/gallerycomputer.webp" draggable="false">
+                    <img class="picture" src="assets/backgrounds/gallerysfm.webp" draggable="false">
+                    
+
                 </div>
-                <div class="logo"><a class="texta artist" style="padding-top: 8px;" href="https://github.com/sr64dd/sr64dd.github.io/releases/download/Wallpapers/OG.Wallpapers.zip">^^^ Download these as wallpapers! (10.6 MB) ^^^</a></div>
+                <i><span id="picturedescription" class="picturedesc"> </span></i>
+            </div>
         </main>
     </div>
 </body>
 <script>
     var safeMarquee = false
     var includeMusicPlayer = true
+
+    function changeDesc(desc) {
+        document.getElementById("picturedescription").innerHTML = desc
+    }
 </script>
 <script src="assets/marqueelogic.js"></script>
 <script src="assets/sidebarcomponent.js"></script>
@@ -89,3 +334,14 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 
 </html>
+
+<!--
+
+Pillar <img style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillar.webp" draggable="false">
+
+
+<img onmouseleave="changeDesc('')" onmouseenter="changeDesc('Super Vinyl 64 - depicting various renders in it too!')" class="framedpicture" src="assets/gallery/vinyl.webp" draggable="false">
+<video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Hidden Album Covers from the previous render.')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/albumcovers.webm"></video>
+
+
+-->

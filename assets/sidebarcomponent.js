@@ -1,12 +1,25 @@
 document.getElementById("sidebar").innerHTML = `<rbow class="rbow"><div class="linkbutton sr64ddlink"><b><i>Super Render 64 DD</i></b></div></rbow>
-                <a href="index.html"><div class="linkbutton linkbuttona"><b><i>Cruising the Canyon</i></b></div></a>
-                <a href="gall.html"><div class="linkbutton linkbuttona"><b><i>Gallery</i></b></div></a>
-                <a href="anim.html"><div class="linkbutton linkbuttona"><b><i>Animations</i></b></div></a>
-                <a href="stuff.html"><div class="linkbutton linkbuttona"><b><i>Other Stuff</i></b></div></a>
-                <a href="about.html"><div class="linkbutton linkbuttona"><b><i>About</i></b></div></a>
-                <a href="links.html"><div class="linkbutton linkbuttona"><b><i>Bryce Links</i></b></div></a>
+                <a href="index.html"><div class="linkbutton linkbuttona christmasred"><b><i>Cruising the Canyon</i></b></div></a>
+                <a href="gall.html"><div class="linkbutton linkbuttona christmasgreen"><b><i>Gallery</i></b></div></a>
+                <a href="anim.html"><div class="linkbutton linkbuttona christmasred"><b><i>Animations</i></b></div></a>
+                <a href="stuff.html"><div class="linkbutton linkbuttona christmasgreen"><b><i>Other Stuff</i></b></div></a>
+                <a href="about.html"><div class="linkbutton linkbuttona christmasred"><b><i>About</i></b></div></a>
+                <a href="links.html"><div class="linkbutton linkbuttona christmasgreen"><b><i>Bryce Links</i></b></div></a>
                 <a href="credit.html"><div class="linkbutton linkbuttona credbutton"><b><i>Credits</i></b></div></a>
                 <div class="bottomsidebar"><a class="phone" href="phone.html"></a><a class="guestbook" href="guestbook.html"></a><a class="clipboard" href="tally.html"></a></div>`;
+
+/* Christmas! */
+document.getElementById("rightside").innerHTML += `
+<!-- SNOW!!!! -->
+            <div class="snow">
+                <img src="assets/christmas/snowleft.webp">
+                <span style="text-align: right;">
+                    <img src="assets/christmas/snowright.webp" style="position: absolute; right: -15px;">
+                </span>
+            </div>
+`
+
+document.body.innerHTML += `<div class="fallingsnow"></div>`
 
 if (includeMusicPlayer) {
     document.getElementById("rightside").innerHTML += `<br>
@@ -26,3 +39,18 @@ if (includeMusicPlayer) {
                 </div>
             </div>`
 }
+
+
+
+/* Old Sidebar 
+document.getElementById("sidebar").innerHTML = `<rbow class="rbow"><div class="linkbutton sr64ddlink"><b><i>Super Render 64 DD</i></b></div></rbow>
+                <a href="index.html"><div class="linkbutton linkbuttona"><b><i>Cruising the Canyon</i></b></div></a>
+                <a href="gall.html"><div class="linkbutton linkbuttona"><b><i>Gallery</i></b></div></a>
+                <a href="anim.html"><div class="linkbutton linkbuttona"><b><i>Animations</i></b></div></a>
+                <a href="stuff.html"><div class="linkbutton linkbuttona"><b><i>Other Stuff</i></b></div></a>
+                <a href="about.html"><div class="linkbutton linkbuttona"><b><i>About</i></b></div></a>
+                <a href="links.html"><div class="linkbutton linkbuttona"><b><i>Bryce Links</i></b></div></a>
+                <a href="credit.html"><div class="linkbutton linkbuttona credbutton"><b><i>Credits</i></b></div></a>
+                <div class="bottomsidebar"><a class="phone" href="phone.html"></a><a class="guestbook" href="guestbook.html"></a><a class="clipboard" href="tally.html"></a></div>`;
+*/
+

@@ -78,7 +78,7 @@ function startMarquee() {
         "That's ______, every _______, because it's not about _______; it's _______, and honestly? That's ________!",
         "Sorry if this marquee has been referencing irritating real world phenomena.",
         "And now, watch as I slow down time to a crawl!",
-        "\"Entity at 3:00, but don't make it too obvious\" (o-o) --> (}",
+        "\"Gorgeous Bryce Artist at 3:00, but don't make it too obvious\" (o-o) --> (}",
         "You have  2  new messages. [1] Read First, [2] Read All, [3] Delete All, [4] Delete ALL.",
         "Dude that's so retro dude! It's like that SNEEZE or whatever nintendo made!",
         "Show your caps lock key a bit of love, huh?",
@@ -89,11 +89,14 @@ function startMarquee() {
         "If I'm looking at something, and that something has... depth... I think that thing is pretty cool!",
         "Will it work? You tell me genius.",
         "I definitely should have done something far more productive than writing this.",
-        "Need help cleaning your car? Hit up my new biz at 3472 635 639 and we'll sort ya out!"
+        "Need help cleaning your car? Hit up my new biz at 3472 635 639 and we'll sort ya out!",
+        "Stop and ask how your computer is doing today.",
+        "Looks like we've got far bigger fish to fry than Comic Sans now...",
+        "√ Shooting stars shining, as love starts to flow. Sparks flying as passion starts to glow. √"
     ];
     let randomString = messages[Math.floor(Math.random() * messages.length)];
     if (isFirstTime) {
-        randomString = "Welcome to my website!   Super Render 64 DD  "
+        randomString = "Merry Christmas!   Super Render 64 DD  "
         isFirstTime = false
     };
     if (safeMarquee) {

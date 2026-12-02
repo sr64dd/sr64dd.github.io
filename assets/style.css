@@ -133,22 +133,6 @@ a {
     font-weight: normal;
 }
 
-.spec {
-    background-image: url(interactive/linkctc.webp); 
-    color: rgb(221, 205, 192);
-}
-
-.sr64ddlink {
-    background-image: url(interactive/linkctc.webp); 
-    color: rgb(221, 205, 192);
-}
-
-
-.credbutton {
-    background-image: url(interactive/linkcredit.webp); 
-    color: rgb(221, 245, 255);
-}
-
 .linkbuttona:hover {
     color: grey;
 }
@@ -361,3 +345,38 @@ a {
 
 .bartender4 {content: url(bar/bartenders/bartender4_idle.webp);}
 .bartender4:hover {content: url(bar/bartenders/bartender4_hover.webp);}
+
+/* Christmas */
+.snow {
+    position: absolute;
+    width: 800px;
+    display: flex;
+    left: -5px;
+    top: -5px;
+    background-image: url(christmas/snowmiddle.webp);
+    background-repeat: repeat-x;
+    border-radius: 14px;
+}
+
+.fallingsnow {
+    background-image: url(christmas/lesnow.webp);
+    position: fixed;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background-repeat: repeat;
+    z-index: -2;
+    animation-duration: 8s ;
+    animation-name: snowFallingChristmas ;
+    animation-timing-function: linear ;
+    animation-iteration-count: infinite;
+}
+
+@keyframes snowFallingChristmas {
+    0% {
+        background-position: 0px 0px;
+    }
+    100% {
+        background-position: 400px 400px;
+    }
+}
