@@ -1,67 +1,68 @@
-const tooltip = document.getElementById("tooltip");
-const tooltipImage = document.getElementById("tooltip-image");
-const tooltipDescription = document.getElementById("tooltip-description");
 
-document.querySelectorAll(".tooltip-link").forEach(link => {
+function getTooltipElements() {
+    return {
+        tooltip: document.getElementById("tooltip"),
+        image: document.getElementById("tooltip-image"),
+        description: document.getElementById("tooltip-description")
+    };
+}
 
-    link.addEventListener("mouseenter", () => {
-        let datadesc = link.dataset.description;
-        tooltipDescription.textContent = datadesc;
-        switch (datadesc) {
-            case "video":
-                tooltipDescription.textContent = "Animation";
-                break;
-            case "noaudio":
-                tooltipDescription.textContent = "No Audio";
-                break;
-            case "sjm":
-                tooltipDescription.textContent = "Supreno Jami Martar";
-                break;
-            case "demo":
-                tooltipDescription.textContent = "Demo/Practice Animation";
-                break;
-            case "series":
-                tooltipDescription.textContent = "Part of a Series";
-                break;
-            case "tiny":
-                tooltipDescription.textContent = "Teeny Tiny";
-                break;
-            case "bumper":
-                tooltipDescription.textContent = "Bumper/Transitional";
-                break;
-            case "meta":
-                tooltipDescription.textContent = "Meta (Ad/Tv Program)";
-                break;
-                /* Non Animation Related */
-            case "archive":
-                tooltipDescription.textContent = "Internet Archive Link";
-                break;
-            case "copy":
-                tooltipDescription.textContent = "Click to copy this as an HTML element!";
-                break;
-            default:
-                tooltipDescription.textContent = datadesc;
-                break;
-        }
+function getTooltipDescription(datadesc) {
+    const descriptions = {
+        video: "Animation",
+        noaudio: "No Audio",
+        sjm: "Supreno Jami Martar",
+        demo: "Demo/Practice Animation",
+        series: "Part of a Series",
+        tiny: "Teeny Tiny",
+        bumper: "Bumper/Transitional",
+        meta: "Meta (Ad/Tv Program)",
+        archive: "Internet Archive Link",
+        copy: "Click to copy this as an HTML element!"
+    };
 
+    return descriptions[datadesc] || datadesc;
+}
 
-        if (link.dataset.image) {
-            tooltipImage.src = link.dataset.image;
-            tooltipImage.style.display = "flex";
-        } else {
-            tooltipImage.style.display = "none";
-        }
+// Show tooltip when hovering over an icon
+document.addEventListener("mouseover", event => {
+    const link = event.target.closest(".tooltip-link");
+    if (!link) return;
 
-        tooltip.style.display = "flex";
-    });
+    const { tooltip, image, description } = getTooltipElements();
+    if (!tooltip || !image || !description) return;
 
-    link.addEventListener("mousemove", event => {
-        tooltip.style.left = (event.clientX + 15) + "px";
-        tooltip.style.top = (event.clientY + 15) + "px";
-    });
+    description.textContent = getTooltipDescription(link.dataset.description);
 
-    link.addEventListener("mouseleave", () => {
-        tooltip.style.display = "none";
-    });
+    if (link.dataset.image) {
+        image.src = link.dataset.image;
+        image.style.display = "flex";
+    } else {
+        image.style.display = "none";
+    }
 
+    tooltip.style.display = "flex";
+});
+
+// Move tooltip with cursor
+document.addEventListener("mousemove", event => {
+    if (!event.target.closest(".tooltip-link")) return;
+
+    const { tooltip } = getTooltipElements();
+    if (!tooltip) return;
+
+    tooltip.style.left = (event.clientX + 15) + "px";
+    tooltip.style.top = (event.clientY + 15) + "px";
+});
+
+// Hide tooltip when leaving an icon
+document.addEventListener("mouseout", event => {
+    const link = event.target.closest(".tooltip-link");
+    if (!link) return;
+
+    // Don't hide when moving between elements inside the same icon
+    if (link.contains(event.relatedTarget)) return;
+
+    const { tooltip } = getTooltipElements();
+    if (tooltip) tooltip.style.display = "none";
 });

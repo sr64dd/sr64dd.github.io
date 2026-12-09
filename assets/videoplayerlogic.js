@@ -1,8 +1,35 @@
+(() => {
+
+let telePlayer;
+let teleNameBar;
+let pauseButton;
+let loopButton;
+
+function refreshPlayerElements() {
+    let newTelePlayer = document.getElementById("tele");
+
+    if (telePlayer !== newTelePlayer) {
+        if (telePlayer) {
+            telePlayer.removeEventListener("ended", onVideoEnd);
+        }
+
+        telePlayer = newTelePlayer;
+
+        if (telePlayer) {
+            telePlayer.addEventListener("ended", onVideoEnd);
+        }
+    }
+
+    teleNameBar = document.getElementById("telenamebar");
+    pauseButton = document.getElementById("playpausebutton");
+    loopButton = document.getElementById("looptoggle");
+}
+
+refreshPlayerElements();
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
-const telePlayer = document.getElementById("tele")
 telePlayer.addEventListener('ended', onVideoEnd, false);
-const teleNameBar = document.getElementById("telenamebar")
+
 
 function shuffle(array) {
   let currentIndex = array.length;
@@ -24,9 +51,16 @@ shuffle(animationList)
 var currentVideo = -1
 
 function changeVid(newSRC, mediaName) {
-    telePlayer.muted = false
-    telePlayer.src = newSRC
+    refreshPlayerElements();
+    telePlayer = document.getElementById("tele");
+    telePlayer.muted = false;
+    telePlayer.src = newSRC;
+    telePlayer.load();
+    telePlayer.play();
     let fullname = "‣ " + mediaName + " ‣"
+    console.log("Variable:", telePlayer);
+    console.log("Direct:", document.getElementById("tele"));
+    console.log("Same element:", telePlayer === document.getElementById("tele"));
     if (fullname.length < 32) {
         teleNameBar.innerHTML = "‣ " + mediaName + " ‣"
     }
@@ -37,10 +71,8 @@ function changeVid(newSRC, mediaName) {
     pauseButton.src = "assets/tele/controls/telepause.webp"
 }
 
-const pauseButton = document.getElementById("playpausebutton")
-const loopButton = document.getElementById("looptoggle")
-
 function playpauseVid() {
+    refreshPlayerElements();
     if (teleNameBar.innerHTML != "select a media...") {
         if (telePlayer.paused) {
             telePlayer.play()
@@ -56,6 +88,7 @@ function playpauseVid() {
 }
 
 const skipVid = async (value) => {
+    refreshPlayerElements();
     if (teleNameBar.innerHTML != "select a media...") {
         let timeLeft = Math.floor(telePlayer.duration*10)/10
         telePlayer.currentTime += value
@@ -76,6 +109,7 @@ const skipVid = async (value) => {
 
 var loopType = "noloop"
 function loopVid() {
+    refreshPlayerElements();
     if (loopType == "noloop") {
         loopType = "loop"
         loopButton.src = "assets/tele/controls/teleloopon.webp"
@@ -94,13 +128,14 @@ function loopVid() {
 
 
 function onVideoEnd() {
+    refreshPlayerElements();
     if (telePlayer.src == "assets/tele/screenwaiting.webm") {
-        telePlayer.currentTime == 0
+        telePlayer.currentTime = 0
         telePlayer.play()
     } 
     else if (telePlayer.src != "https://file.garden/aqpxu2Xqr5_e-KgS/creditsroll.webm" ) {
         if (loopType == "loop") {
-            telePlayer.currentTime == 0
+            telePlayer.currentTime = 0
             telePlayer.play()
         } else if (loopType == "tvloop") {
             currentVideo++
@@ -120,3 +155,11 @@ function onVideoEnd() {
         }
     }
 }
+
+window.changeVid = changeVid;
+window.playpauseVid = playpauseVid;
+window.loopVid = loopVid;
+window.skipVid = skipVid;
+
+})();
+
