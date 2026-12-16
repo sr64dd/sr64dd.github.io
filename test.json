@@ -3,14 +3,16 @@
 		{
 			"id" : "001",
 			"name" : "test name",
-			"url" : "sr64dd.github.io",
+			"url" : "sr64dd.github.io/anim.html",
+			"entryurl" : "sr64dd.github.io/anim.html",
 			"verified" : true
 		},
 		{
 			"id" : "002",
 			"name" : "test name 2",
-			"url" : "asdasdasd.github.io",
-			"verified" : false
+			"url" : "sasdasdad.github.io",
+			"entryurl" : "sasdasdad.github.io",
+			"verified" : true
 		}
 	]
 }
