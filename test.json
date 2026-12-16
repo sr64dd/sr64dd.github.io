@@ -19,14 +19,14 @@
 			"name" : "test name 2",
 			"url" : "3sasdasdad.github.io",
 			"entryurl" : "sasdasdad.github.io",
-			"verified" : false
+			"verified" : true
 		},
 		{
 			"id" : "004",
 			"name" : "test name 2",
 			"url" : "4sasdasdad.github.io",
 			"entryurl" : "sasdasdad.github.io",
-			"verified" : false
+			"verified" : true
 		}
 	]
 }
