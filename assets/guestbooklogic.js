@@ -1,12 +1,12 @@
 // Using Google App Script for guestbook
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfWyGVbSVgp43LxOQ9qLfoLYKypGrjCIZi7SZNzUEwB-ITXMtAz9KKFvKDMhXOKeg2Dg/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAXuvEQTGHBcCLh3ko1eBQoL8qzQZxIG1aKVEJDNyk50w03ZKeXsYYIT3ecJJ4jAwThw/exec";
 let commentID = localStorage.getItem("commentID");
 if (commentID) {
     document.getElementById("invertedsticky").innerHTML = "Thank you for signing! <i>Update Signature?</i>"
 }
 
 // READ FUNCTION: Handles displaying data on page load
-function displayComments(comments) {
+function displaycomments(comments) {
     const container = document.getElementById('commentsContainer');
     if (!comments || comments.length === 0) {
         container.innerHTML = "<p>No guest has signed yet. Be the first to sign!</p>";
@@ -31,7 +31,7 @@ function displayComments(comments) {
 
 // Automatically load existing comments on page load
 const loadScript = document.createElement('script');
-loadScript.src = `${GOOGLE_SCRIPT_URL}?callback=displayComments`; 
+loadScript.src = `${GOOGLE_SCRIPT_URL}?callback=displaycomments`; 
 document.body.appendChild(loadScript);
 
 
@@ -75,10 +75,10 @@ document.getElementById('guestbookForm').addEventListener('submit', function(e) 
     if (!commentID) {
         commentID = crypto.randomUUID();
         localStorage.setItem("commentID", commentID);
-        submissionUrl = `${GOOGLE_SCRIPT_URL}?name=${name}&nameColour=${nameColour}&comment=${comment}&pin=${pin}&commentID=${encodeURIComponent(commentID)}&callback=handleSubmissionResponse`;
+        submissionUrl = `${GOOGLE_SCRIPT_URL}?&system=guestbook&name=${name}&nameColour=${nameColour}&comment=${comment}&pin=${pin}&commentID=${encodeURIComponent(commentID)}&callback=handleSubmissionResponse`;
     }
     else {
-        submissionUrl = `${GOOGLE_SCRIPT_URL}?action=replace&name=${name}&nameColour=${nameColour}&comment=${comment}&pin=${pin}&commentID=${encodeURIComponent(commentID)}&callback=handleSubmissionResponse`;
+        submissionUrl = `${GOOGLE_SCRIPT_URL}?action=replace&system=guestbook&name=${name}&nameColour=${nameColour}&comment=${comment}&pin=${pin}&commentID=${encodeURIComponent(commentID)}&callback=handleSubmissionResponse`;
     }
 
     const submitScript = document.createElement('script');
