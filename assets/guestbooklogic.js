@@ -31,7 +31,7 @@ function displaycomments(comments) {
 
 // Automatically load existing comments on page load
 const loadScript = document.createElement('script');
-loadScript.src = `${GOOGLE_SCRIPT_URL}?callback=displaycomments`; 
+loadScript.src = `${GOOGLE_SCRIPT_URL}?callback=displaycomments&system=guestbook`; 
 document.body.appendChild(loadScript);
 
 
