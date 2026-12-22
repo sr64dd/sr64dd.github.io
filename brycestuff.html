@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/altpagestyles.css">
@@ -155,7 +162,7 @@
                         </video>
                     </a></div>
                 
-                <div class="logo">More goodies are on their way!</div></div>
+                <div id="bottomtext" class="logo">More goodies are on their way!</div></div>
         </main>
     </div>
     <div id="tooltip">
@@ -167,6 +174,7 @@
 </body>
 <script>
     var safeMarquee = false
+    var flipcount = 0
 
     function flipOrder() {
         if (document.getElementById("fliporder").innerText == "🠟 Ordered by Newest 🠟") {
@@ -176,6 +184,10 @@
         else {
             document.getElementById("fliporder").innerText = "🠟 Ordered by Newest 🠟"
             document.getElementById("downloadableslist").style.flexDirection = "column-reverse"
+        }
+        flipcount++
+        if (flipcount == 64) {
+            document.getElementById("bottomtext").innerHTML = '<a class="texta artist" href="lagniappe.html">More goodies are on their way!</a>'
         }
     }
 </script>

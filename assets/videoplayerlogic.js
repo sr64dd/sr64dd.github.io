@@ -147,6 +147,7 @@ function onVideoEnd() {
             } else {
                 telePlayer.src = animationList[currentVideo]
                 teleNameBar.innerHTML = "tv mode (" + currentVideo + ")"
+                telePlayer.muted = false
             }
             pauseButton.src = "assets/tele/controls/telepause.webp"
         } else {

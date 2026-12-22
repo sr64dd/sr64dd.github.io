@@ -21,6 +21,7 @@ document.getElementById("rightside").innerHTML += `
 
 document.body.innerHTML += `<div class="fallingsnow"></div>`
 
+
 if (includeMusicPlayer) {
     document.getElementById("rightside").innerHTML += `<br>
             <div id="musicplayerbar">

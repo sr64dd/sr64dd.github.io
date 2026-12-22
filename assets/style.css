@@ -46,6 +46,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: V5Xtende;
+    src: url('fonts/V5Xtende.ttf');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 
 /* Scrollbar */
 ::-webkit-scrollbar {

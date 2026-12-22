@@ -7,6 +7,7 @@
     <meta name="anthropic-ai" content="noai">
     <meta name="openai" content="noai">
     <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/altpagestyles.css">
@@ -111,7 +112,8 @@
                 <div class="categoryheader"><img src="assets/icons/coolsites_community.webp" class="headericon"><i>Communities</i></div>
                 <ul>
                     <li><a href="https://www.nonograms.org/" class="texta game"><i>nonograms.org</i></a> - huge community of nonogram-loving puzzle enthusiasts.</li>
-                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020926210834/http://www.brycevirtual.de/" class="texta artist"><i>Bryce Virtual</i></a> - huge Bryce 3d community web ring.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020926210834/http://www.brycevirtual.de/" class="texta artist"><i>Bryce Virtual</i></a> - huge Bryce 3D community web ring.</li>
+                    <li><img class="tooltip-link" data-description="archive" src="assets/icons/archivedlink.webp" width="16px" height="16px"><a href="https://web.archive.org/web/20020926134217/http://www.3dlinks.com/" class="texta artist"><i>Ultimate 3D Links</i></a> - page chockers with 3D links and resources.</li>
                 </ul>
 
                 <div class="categoryheader"><img src="assets/icons/coolsites_webseries.webp" class="headericon"><i>Web Series and Channels</i></div>
@@ -134,6 +136,7 @@
                     <li><a href="https://shikoshib.ru/tools/winerr" class="texta"><i>Shikoshib's Winerr</i></a> - windows error maker. Includes a bunch of windows os's.</li>
                     <li><a href="https://files.rg-adguard.net/" class="texta"><i>Adguard Files</i></a> - list of clean uncracked windows software.</li>
                     <li><a href="https://cooltext.com/Logo-Design-Burning" class="texta"><i>CoolText</i></a> - text generator including animated red burning text.</li>
+                    <li><a href="https://graphics.uni-konstanz.de/~luft/ivy_generator/" class="texta artist"><i>Ivy Generator</i></a> - program to shower your 3D models with ivy!.</li>
                 </ul>
 
                 <div class="categoryheader"><img src="assets/icons/coolsites_other.webp" class="headericon"><i>Other Cool Stuff</i></div>
@@ -145,7 +148,7 @@
                 <!-- 88x31 -->
                 <div style="text-align: center;">
                     <a href="https://spinebreaker.nekoweb.org/" title="Spine Breaker's Webpage">
-                        <img src="https://spinebreaker.nekoweb.org/images/88x31_banner.gif" class="eightyeightthirtyone">
+                        <img src="assets/eightyeightthirtyone/spinebreaker88x31_banner.gif" class="eightyeightthirtyone">
                     </a>
                     <a href="https://unsweeetened.com/old-sweeet-com-3d-wallpapers/" >
                         <img src="assets/eightyeightthirtyone/sweeet88x31.gif" class="eightyeightthirtyone">
@@ -164,17 +167,24 @@
                 <!-- my 88x31 -->
                 <div style="text-align: center;">
                     <a href="https://sr64dd.github.io" title="Cruising the Canyon">
-                        <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif" class="eightyeightthirtyone" id="88x31_ctc1">
+                        <img src="assets/eightyeightthirtyone/cruisingthecanyon88x31.gif" class="eightyeightthirtyone" id="88x31_ctc1">
                     </a>
                     <a onmouseenter="glow88x31('88x31_ctc1', 1)" onmouseleave="glow88x31('88x31_ctc1', 0)" onclick="copyToClipboard('ctc1')">
                         <img class="tooltip-link" data-description="copy" src="assets/icons/copyhtml.webp" width="16px" height="16px">
                     </a>
 
-                    <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/ilovechristmas88x31.gif" class="eightyeightthirtyone" id="88x31_iluvchristmas">
+                    <img src="assets/eightyeightthirtyone/ilovechristmas88x31.gif" class="eightyeightthirtyone" id="88x31_iluvchristmas">
                     <a onmouseenter="glow88x31('88x31_iluvchristmas', 1)" 
                     onmouseleave="glow88x31('88x31_iluvchristmas', 0)" 
                     onclick="copyToClipboard('iluvchristmas')">
-                        <img class="tooltip-link" data-description="copy" src="assets/icons/copyhtml.webp" width="16px" height="16px">
+                        <img class="tooltip-link" data-description="copyImg" src="assets/icons/copyhtml.webp" width="16px" height="16px">
+                    </a>
+
+                    <img src="assets/eightyeightthirtyone/sr64ddsky.webp" class="eightyeightthirtyone" id="88x31_sky">
+                    <a onmouseenter="glow88x31('88x31_sky', 1)" 
+                    onmouseleave="glow88x31('88x31_sky', 0)" 
+                    onclick="copyToClipboard('sky')">
+                        <img class="tooltip-link" data-description="copyImg" src="assets/icons/copyhtml.webp" width="16px" height="16px">
                     </a>
                 </div>
             </div>
@@ -208,11 +218,9 @@ function copyToClipboard(element) {
     switch (element) {
         case "ctc1":
             navigator.clipboard.writeText(`<a href="https://sr64dd.github.io" title="Cruising the Canyon">
-                        <img src="https://sr64dd.github.io/assets/eightyeightthirtyone/cruisingthecanyon88x31.gif">
+                        <img src="IMG URL">
                     </a>`);
             break;
-        case "iluvchristmas":
-            navigator.clipboard.writeText(`<img src="assets/eightyeightthirtyone/ilovechristmas88x31.gif" class="eightyeightthirtyone" id="88x31_iluvchristmas">`);
     }
 }
 

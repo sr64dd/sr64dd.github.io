@@ -38,13 +38,31 @@ var trophies = {
     }
 }
 
-let trophyInput = document.getElementById("trophynumber")
-let trophyName = document.getElementById("charname")
-let trophyClass = document.getElementById("charclass")
-let trophyBio = document.getElementById("charbodycontainer")
-let trophyModel = document.getElementById("trophy")
 
-var currentTrophy = 1
+
+
+
+function changeTrophy() {
+    let trophyInput = document.getElementById("trophynumber");
+    let trophyName = document.getElementById("charname");
+    let trophyClass = document.getElementById("charclass");
+    let trophyBio = document.getElementById("charbodycontainer");
+    let trophyModel = document.getElementById("trophy");
+
+    trophyName.innerText = trophies[currentTrophy].name
+    trophyClass.innerText = trophies[currentTrophy].class
+    trophyBio.innerHTML = trophies[currentTrophy].bio + "<br><br>"
+    let modelname = trophies[currentTrophy].name.replaceAll(" ","").replaceAll('"',"")
+    trophyModel.src = "assets/images/charbios/" + modelname + ".webm"
+    trophyInput.value = currentTrophy
+    trophyBio.scrollTo(0, 0)
+    console.log("Value in DOM:", trophyInput.value, "| Type of currentTrophy:", typeof currentTrophy);
+    trophyModel.addEventListener("canplay", function() {
+        setTimeout(function() {
+            trophyModel.play();
+        }, 5000);
+    });
+}
 
 function incrementTrophy(amount) {
     if (amount == -1 && currentTrophy >= 2) {
@@ -57,28 +75,13 @@ function incrementTrophy(amount) {
     }
 }
 
-function changeTrophy() {
-    trophyName.innerText = trophies[currentTrophy].name
-    trophyClass.innerText = trophies[currentTrophy].class
-    trophyBio.innerHTML = trophies[currentTrophy].bio + "<br><br>"
-    let modelname = trophies[currentTrophy].name.replaceAll(" ","").replaceAll('"',"")
-    trophyModel.src = "assets/images/charbios/" + modelname + ".webm"
-    trophyInput.value = currentTrophy
-    trophyBio.scrollTo(0, 0)
-    trophyModel.addEventListener("canplay", function() {
-        setTimeout(function() {
-            trophyModel.play();
-        }, 5000);
-    });
-}
-
 function getInputTrophy() {
-    let newTrophy = Number(trophyInput.value)
+    let newTrophy = Number(document.getElementById("trophynumber").value)
     if (newTrophy != NaN && newTrophy > 0 && newTrophy < (Object.keys(trophies).length+1)) {
-        currentTrophy = Number(trophyInput.value)
+        currentTrophy = Number(document.getElementById("trophynumber").value)
     }
     changeTrophy()
 }
 
-trophyInput.addEventListener('change', getInputTrophy);
+document.getElementById("trophynumber").addEventListener('change', getInputTrophy);
 changeTrophy()

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/altpagestyles.css">
+    <title>pointer - sr64dd</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <style>
+        body {
+            background-image: url(assets/backgrounds/bghint.webp);
+        }
+
+        .spy {
+            position: absolute;
+            bottom: 54px;
+            right: 90px;
+        }
+
+        .hint {
+            border: 10px solid transparent;
+            border-image: url(assets/backgrounds/hintborder.webp) 10;
+            background-color: black;
+            margin-top: 100px;
+            margin-left: 20px;
+            width: 264px;
+            height: 159px;
+            filter: drop-shadow(2px 2px 2px #000000AA);
+            padding: 8px;
+            color: grey;
+        }
+
+        .sidebar, .snow  {
+            filter: grayscale(100%);
+        }
+
+    </style>
+</head>
+<body>
+    <div id="page" class="page">
+        <div id="leftside">
+            <div id="logo" class="logo">
+                <img src="assets/images/sr64decalsecret.webp" width="240px" height="240px" draggable="false">
+            </div>
+            <aside id="sidebar" class="sidebar"></aside>
+        </div>
+        <main id="rightside" class="rightside">
+            <div id="marquee" class="marq marqhint">
+                <div id="marq1" class="marquee__item">
+                </div>
+            </div>
+            <div id="content" class="content contenthint">
+                <i><div id="hint" class="hint">...</div></i>
+                <img loading="lazy" onclick="spy()" id="spy" class="spy" src="assets/interactive/spy1.webp" draggable="false" width="250px">
+            </div>
+        </main>
+    </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.5/lib/alea.min.js"></script>
+<script>
+    var safeMarquee = false
+    const arng = new alea(new Date().getDate());
+    const hint = Math.ceil( arng.quick() * 6 ); 
+    var currentDialogue = -1
+    var dialogues = {
+        1 : [
+            {
+                "text" : "Hey kid. Yea you, who the hell else would I be talking to?",
+                "expression" : 2
+            },
+            {
+                "text" : "This place ain't as innocent as it seems. There's a lot of weird things happening under ya nose.",
+                "expression" : 1
+            },
+            {
+                "text" : "You think I'm talkin' about the alley? No, I mean the whole damn site.",
+                "expression" : 2
+            },
+            {
+                "text" : "Heard a story of a few chumps peeping around some corners they weren't meant to. Needless to say I've never seen 'em since.",
+                "expression" : 1
+            },
+            {
+                "text" : "I advice you mind your own business around here, ya got it?",
+                "expression" : 2
+            },
+            {
+                "text" : "If you need more pointers, you know where to find me.",
+                "expression" : 1
+            }
+        ],
+        2 : [
+            {
+                "text" : "Hey kid. Yea you, the one with nothing to eat.",
+                "expression" : 2
+            },
+            {
+                "text" : "The big city aint no place for hungry chumps like yaself. Or rather, you aint fit for this city without food.",
+                "expression" : 1
+            },
+            {
+                "text" : "Lucky for your sorry ass I know just the place. Lil' Timmy's Pizzaria. You may have heard of it, it's what everyone's talkin' about.",
+                "expression" : 1
+            },
+            {
+                "text" : "For the frickin' measly price of $12.99 you can get a large pepperoni with a 2L bottle of coke, plus an additional garlic bread.",
+                "expression" : 1
+            },
+            {
+                "text" : "Might as well walk in with a shotgun cause you're stealing that baby.",
+                "expression" : 2
+            },
+            {
+                "text" : "So what are ya waiting for? Ring up Lil' Timmy's number, that's 1300 273 34-frickin'-8, and steal yaself a pizza now!",
+                "expression" : 2
+            }
+        ],
+        3 : [
+            {
+                "text" : "Hey kid. Yea you, the one twiddling their thumbs.",
+                "expression" : 2
+            },
+            {
+                "text" : "Are you a fan of cartoons? I know a guy who's up-the-walls about them animations. It's kinda disturbing actually.",
+                "expression" : 2
+            },
+            {
+                "text" : "One day we're walking down this alleyway about 20 metres from where we are now, near all of the artsy stuff. I was trying to keep up with his scrawny ass but I was always lagging behind his tail.",
+                "expression" : 1
+            },
+            {
+                "text" : "He led me to his house but I could hardly fit it. It's like it was built just for him. He takes me in and shows me around.",
+                "expression" : 1
+            },
+            {
+                "text" : "Before I could sit down he shows me his cartoon collection. He starts playing some one about a girl breaking a vase.",
+                "expression" : 2
+            },
+            {
+                "text" : "He just kept playing them. I didn't chirp or anything, my dumbass sat there and watched with him.",
+                "expression" : 2
+            },
+            {
+                "text" : "It's uncanny some of the freaks you find in these streets...",
+                "expression" : 1
+            }
+        ],
+        4 : [
+            {
+                "text" : "Hey kid. Yea you, the one in one piece.",
+                "expression" : 2
+            },
+            {
+                "text" : "How much do you really know about your pal Supreno? That little bomb ain't what you think.",
+                "expression" : 2
+            },
+            {
+                "text" : "The other day me and a chump were eating out and we saw him with his misses and their butler bot. Or at least that's how I saw it.",
+                "expression" : 1
+            },
+            {
+                "text" : "They order some crap and the waiter brings it out for them. The little guy gets furious, I think the waiter forgot his utensils or something.",
+                "expression" : 2
+            },
+            {
+                "text" : "The little bastard yells \"how the hell am I meant to eat this with no hands?\" The chick rolls her eyes and the robot don't even move.",
+                "expression" : 1
+            },
+            {
+                "text" : "The waiter tells him \"that ain't my problem, figure it out yourself,\" and the little shit hops on the table and starts chasing the waiter 'round the floor.",
+                "expression" : 1
+            },
+            {
+                "text" : "I admit I thought it was funny 'till I realised who the little red guy was.",
+                "expression" : 2
+            },
+            {
+                "text" : "I tell ya, these chumps don't know how to handle fame...",
+                "expression" : 1
+            }
+        ],
+        5 : [
+            {
+                "text" : "Hey kid. Yea you, the one looking dashingly young!",
+                "expression" : 2
+            },
+            {
+                "text" : "I ran into my creepy cartoon friend again. You remember him? No? Anyways...",
+                "expression" : 2
+            },
+            {
+                "text" : "He wanted to invite me back. Him and his loony friends're hosting a watch party and the dumbass thought I'd wanna join in.",
+                "expression" : 1
+            },
+            {
+                "text" : "We walk a bit as I wait to tell him no. We reach his house and I drop the bomb. He acts surprisingly calm about it.",
+                "expression" : 1
+            },
+            {
+                "text" : "I walk back but, foolish as I was, decide to take a new route. Ya never know, it could be quicker. I end up making a few turns and I reach some artsy part of the alley.",
+                "expression" : 2
+            },
+            {
+                "text" : "It ain't like the other one either. This one's completely different. I see an old man sitting outside a door and I ask him for directions.",
+                "expression" : 1
+            },
+            {
+                "text" : "The chump led me into his house and I followed him. He didn't look too old but his house looked like those ancient rock things you see on TV.",
+                "expression" : 1
+            },
+            {
+                "text" : "I felt like I travelled a million years into the past! But the man kept walking through his antiques and he led me to the main road.",
+                "expression" : 2
+            },
+            {
+                "text" : "I'm not even sure what to think of it myself...",
+                "expression" : 1
+            }
+        ],
+        6 : [
+            {
+                "text" : "Hey kid. Yea you, the one with empty pockets.",
+                "expression" : 2
+            },
+            {
+                "text" : "Don't it ever cross your mind to get some cash and treat yaself? The hell's wrong with you, huh?",
+                "expression" : 2
+            },
+            {
+                "text" : "That reminds me of a time I was looking for some bling for my misses. I found myself in some hip watch store.",
+                "expression" : 1
+            },
+            {
+                "text" : "I'm a very traditional man, but my girl dabbles in the crazy and weird. The store had rainbows and organs, it was weird. But the perfect place for a gift.",
+                "expression" : 2
+            },
+            {
+                "text" : "But for such a hip store the storekeeper wasn't very cool. He kept pestering me to make my decision. Clearly the bastard's single.",
+                "expression" : 1
+            },
+            {
+                "text" : "I kept going back and forth, back and forth. \"Maybe this? Or how about this? I think she'd like this more,\" ya know?",
+                "expression" : 1
+            },
+            {
+                "text" : "The chump lost all of his patience and snapped at me. \"Make up ya damn mind already!\" A little louder and the bastard would've broken all of the glass in his store.",
+                "expression" : 2
+            },
+            {
+                "text" : "I tell him \"I wanna get the right gift for my girl\" and he says \"well I wanna get you the hell outta my store!\"",
+                "expression" : 1
+            },
+            {
+                "text" : "After some pestering he says \"if I give you these keyrings for free will ya get outta my face?\" I said yes because if it's free it's for me.",
+                "expression" : 1
+            },
+            {
+                "text" : "I walked out and looked in my bag, and then I remembered what a keyring was. I was gonna walk back in but I thought I've already pissed off the chump enough.",
+                "expression" : 2
+            },
+            {
+                "text" : "But it's alright. My girl didn't mind the keyrings.",
+                "expression" : 1
+            },
+        ]
+    }
+
+    if (localStorage.getItem("lastHint") == String(hint)) {
+        document.getElementById("spy").remove()
+        document.getElementById("hint").innerText = "No one here but you pal..."
+    }
+    else {
+        localStorage.removeItem("lastHint")
+    }
+
+    function spy() {
+        if (currentDialogue != -2) {
+            if (currentDialogue == dialogues[hint].length) {
+                localStorage.setItem("lastHint", String(hint))
+                currentDialogue = -2
+                document.getElementById("hint").innerText = "..."
+            }
+            else {
+                currentDialogue++
+                document.getElementById("hint").innerText = dialogues[hint][currentDialogue].text
+                document.getElementById("spy").src = "assets/interactive/spy" + dialogues[hint][currentDialogue].expression + ".webp"
+            }
+        }
+    }
+
+</script>
+<script src="assets/marqueelogic.js"></script>
+<script src="assets/sidebarcomponent.js"></script>
+
+</html>

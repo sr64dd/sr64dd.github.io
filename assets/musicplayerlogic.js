@@ -67,7 +67,16 @@ let musicPlaylists = {
         "Be9lfqPaneM",
         "nUKDXNJxmsY",
         "qfSwzDMWHCY",
-        "R69oLRHl9Cs"
+        "R69oLRHl9Cs",
+        "kms3V_Vy9H8",
+        "o2zDZkCyaFE",
+        "RZ9BWr3j7r0",
+        "LKFqciMVpI8",
+        "l9W8CChegig",
+        "iVvmrCkKPmQ",
+        "9K1xquEgidk",
+        "76YH1VWA3MY",
+        "OViPVR3q3vw"
     ],
     "reg" : [
         "saaCpdzZ6SM",
@@ -232,7 +241,8 @@ let musicPlaylists = {
         "hhKHv1F_1xY",
         "fM6Vi3fP-vs",
         "7NZ85Q37Obc",
-        "hBAauFYod80"
+        "hBAauFYod80",
+        "v-mN9tyJNTs"
     ],
     "all" : [
         "qB1ucmJSgRE",

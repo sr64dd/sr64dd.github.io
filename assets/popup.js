@@ -18,7 +18,8 @@ function getTooltipDescription(datadesc) {
         bumper: "Bumper/Transitional",
         meta: "Meta (Ad/Tv Program)",
         archive: "Internet Archive Link",
-        copy: "Click to copy this as an HTML element!"
+        copy: "Click to copy this as an HTML element!",
+        copyImg: "This 88x31 isn't a button. Just copy the image!"
     };
 
     return descriptions[datadesc] || datadesc;

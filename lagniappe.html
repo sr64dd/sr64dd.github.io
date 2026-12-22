@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/altpagestyles.css">
+    <title>Lagniappe - sr64dd</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <style>
+        body {
+            background-image: url(assets/backgrounds/bglagn.webp);
+        }
+
+        #tooltip {
+            position: fixed;
+            background-image: linear-gradient(#9c4b4b,#791818,#791818,#460b0b);
+            border: 2px solid rgb(255, 255, 255);
+            padding: 10px;
+            width: 250px;
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 12px;
+        }
+
+        #tooltip img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        #tooltip div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #tooltip p {
+            padding-top: 15px;
+            margin: 5px 0 0;
+            line-height: 1.3;
+        }
+
+        #tooltip::after {
+            content: "";
+            position: absolute;
+
+            width: 180px;
+            height: 60px;
+
+            top: -30px;
+            right: -30px;
+
+            background-image: url("assets/backgrounds/tooltipborder.webp");
+            background-size: contain;
+            background-repeat: no-repeat;
+
+            pointer-events: none;
+        }
+
+        #downloadableslist {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+    </style>
+</head>
+<body>
+    <div id="page" class="page">
+        <div id="leftside">
+            <div id="logo" class="logo">
+                <img src="assets/images/sr64decalhidden.webp" width="240px" height="240px" draggable="false">
+            </div>
+            <aside id="sidebar" class="sidebar">
+ 
+            </aside>
+        </div>
+        <main id="rightside" class="rightside">
+            <div id="marquee" class="marq marqlagn">
+                <div id="marq1" class="marquee__item">
+                </div>
+            </div>
+            <div id="content" class="content contentlagn">
+                <div style="font-size: 24px; padding-top: 10px;"><b>Lagniappe</b></div>
+                <div>If you <i>must</i> get something extra for the road, here's a couple of less significant packs and presets. They're all real small and don't have much in them. What, were you expecting a huge blessing?</div>
+
+                <br>
+                <a id="fliporder" style="padding-left: 30px" class="texta artist" onclick="flipOrder()">🠟 Ordered by Newest 🠟</a>
+
+                <div id="downloadableslist">
+                    <br><a href="https://github.com/sr64dd/sr64dd.github.io/releases/download/BryceStuff/supersecret64.obp" class="texta artist tooltip-link" data-description="A download with just one object, being a keychain with Supreno, Jami, and Martar! It's usually $59.99 from the gift shop so be grateful you're getting it for nothing!"><div style="display: flex;"> 
+                        <div style="padding-left: 30px; padding-right: 10px;"><img src="assets/icons/keychainpack.webp" width="64px" height="64px"></div>
+                        <div style="font-size: 24px; padding-top: 10px;">Gift Shop's <b>Key Rings</b>
+                        <p style="font-size: 12px;">263 KB - Click here to download (OBJ)</p></div>
+                    </div></a>
+
+                    <br>
+                </div>
+
+                <br><div>As usual I don't expect any credit. Consider these "even more on the house" ;)</div><br>
+                
+                    <div class="logo"><a href="brycestuff.html">
+                        <video autoplay loop muted playsinline>
+                            <source src="assets/images/walkingpix.webm" type="video/webm">      
+                        </video>
+                    </a></div>
+                
+                <div id="bottomtext" class="logo">There's more hidden on this site!</div></div>
+        </main>
+    </div>
+    <div id="tooltip">
+        <img id="tooltip-image" src="" alt="">
+        <div>
+            <p id="tooltip-description"></p>
+        </div>
+    </div>
+</body>
+<script>
+    var safeMarquee = false
+    var flipcount = 0
+
+    function flipOrder() {
+        if (document.getElementById("fliporder").innerText == "🠟 Ordered by Newest 🠟") {
+            document.getElementById("fliporder").innerText = "🠝 Ordered by Oldest 🠝"
+            document.getElementById("downloadableslist").style.flexDirection = "column"
+        }
+        else {
+            document.getElementById("fliporder").innerText = "🠟 Ordered by Newest 🠟"
+            document.getElementById("downloadableslist").style.flexDirection = "column-reverse"
+        }
+        flipcount++
+        if (flipcount == 64) {
+            document.getElementById("bottomtext").innerHTML = '<a class="texta artist" href="phone.html">6333 227 325</a>'
+        }
+    }
+</script>
+<script src="assets/marqueelogic.js"></script>
+<script src="assets/popup.js"></script>
+<script src="assets/sidebarcomponent.js"></script>
+</html>

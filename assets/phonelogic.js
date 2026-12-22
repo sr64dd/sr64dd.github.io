@@ -1,16 +1,14 @@
 var enteredNumber = ""
 var calling = false
-let background = document.documentElement
-let phoneScreen = document.getElementById("phonescreen")
 let beep = new Audio("assets/phone/sounds/beep.ogg");
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
 var validNumbers = [
-    "6333 227 325",
+    "6333 227 325", // Repeated Ordering in the Lagniappe 
     "1800 586 453",
-    "3472 635 639",
-    "1300 273 348",
+    "3472 635 639", // Binary in the Gallery
+    "1300 273 348", // Second Dialogue from the Spy
     "1800 776 433"
 ]
 
@@ -18,14 +16,14 @@ function inputNumber(number) {
     if (!calling) {
         if (enteredNumber.length < 12) {
             enteredNumber = enteredNumber + number
-            phoneScreen.innerHTML = enteredNumber
+            document.getElementById("phonescreen").innerHTML = enteredNumber
             if (enteredNumber.length == 4 || enteredNumber.length == 8) {
                 enteredNumber = enteredNumber + " "
             }
             beep.play();
         }
         else {
-            phoneScreen.innerHTML = "full."
+            document.getElementById("phonescreen").innerHTML = "full."
         }
     }
 }
@@ -33,14 +31,14 @@ function inputNumber(number) {
 function clearNumber() {
     if (!calling) {
         enteredNumber = ""
-        phoneScreen.innerHTML = "cleared."
+        document.getElementById("phonescreen").innerHTML = "cleared."
     }
 }
 
 const enterNumber = async () => {
     calling = true
-    background.className = "darkbg"
-    phoneScreen.innerHTML = "calling..."
+    document.documentElement.className = "darkbg"
+    document.getElementById("phonescreen").innerHTML = "calling..."
     let dialup = new Audio("assets/phone/sounds/dial.ogg");
     dialup.play();
     await delay(6000);
@@ -67,12 +65,12 @@ const enterNumber = async () => {
                 await delay(17000);
                 break;
         } 
-        phoneScreen.innerHTML = "enter a number"
+        document.getElementById("phonescreen").innerHTML = "enter a number"
     }
     else {
-        phoneScreen.innerHTML = "wrong number!"
+        document.getElementById("phonescreen").innerHTML = "wrong number!"
     }
-    background.className = ""
+    document.documentElement.className = ""
     enteredNumber = ""
     calling = false
 }

@@ -227,6 +227,124 @@
     text-shadow: 0px 0px 8px #496ebe;
 }
 
+/* Favourites */
+.contentfavourites {
+    border-image: url(backgrounds/bordertestfav4.webp) 16;
+    background-image: url(backgrounds/bodybgfavourites.webp);
+}
+
+.marqfavourites {
+    border-image: url(backgrounds/bordertestfav.webp) 16;
+    background-image: url(backgrounds/marqueefav.webp);
+    color: rgb(171, 255, 76);
+    text-shadow: 0px 0px 8px rgb(25, 173, 20);
+}
+
+/* Unfavourites */
+.contentunfavourites {
+    border-image: url(backgrounds/border3nonbryce.webp) 16;
+    background-image: url(backgrounds/bodybgunfavourites.webp);
+}
+
+.marqunfavourites {
+    border-image: url(backgrounds/border4nonbryce.webp) 16;
+    background-image: url(backgrounds/marqueenonbryce.webp);
+    color: rgb(79, 76, 255);
+    text-shadow: 0px 0px 8px rgb(70, 67, 247);
+}
+
+/* Lagniappe */
+.contentlagn {
+    border-image: url(backgrounds/border3lagn.webp) 16;
+    background-image: url(backgrounds/bodybgaero.webp);
+}
+
+.marqlagn {
+    border-image: url(backgrounds/border4lagn.webp) 16;
+    background-image: url(backgrounds/marqueelagn.webp);
+    color: rgb(255, 76, 76);
+    text-shadow: 0px 0px 8px rgb(247, 67, 223);
+}
+
+/* Omake */
+.contentomake {
+    border-image: url(backgrounds/bordertest3omake.webp) 16;
+    background-image: url(backgrounds/bodybgomake.webp);
+}
+
+.marqomake {
+    border-image: url(backgrounds/bordertest4omake.webp) 16;
+    background-image: url(backgrounds/marqueeomake.webp);
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 8px rgb(67, 247, 193);
+}
+
+/* Now Page */
+.contentnow {
+    border-image: url(backgrounds/border3now.webp) 16;
+    background-image: url(backgrounds/bodynow.webp);
+}
+
+.marqnow {
+    border-image: url(backgrounds/border4now.webp) 16;
+    background-image: url(backgrounds/marqueenow.webp);
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 8px rgb(67, 247, 193);
+}
+
+/* Deep Gallery */
+.contentdeepgall {
+    border-image: url(backgrounds/border3deepgall.webp) 16;
+}
+
+.marqdeepgall {
+    border-image: url(backgrounds/border4deepgall.webp) 16;
+    background-image: url(backgrounds/marqueedeepgall.webp);
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 8px rgb(67, 247, 193);
+}
+
+/* Bryce Quiz */
+.contentquiz {
+    border-image: url(backgrounds/border3tally.webp) 16;
+    background-image: url(backgrounds/bodybgquiz.webp);
+}
+
+.marqquiz {
+    border-image: url(backgrounds/border4tally.webp) 16;
+    background-image: url(backgrounds/marqueequiz.webp);
+    color: rgb(0, 0, 0);
+    text-shadow: 0px 0px 8px rgb(224, 255, 246);
+}
+
+/* SR64 Anims Page */
+.contentsr64anim {
+    border-image: url(backgrounds/bordertest4sr64anim.webp) 16;
+    background-color: black;
+    background-image: none;
+}
+
+.marqsr64anim {
+    border-image: url(backgrounds/bordertestsr64anim.webp) 16;
+    background-image: url(backgrounds/marqueesr64anim.webp);
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 8px rgb(74, 168, 74);
+}
+
+/* Hints */
+.contenthint {
+    border-image: url(backgrounds/border3nonbryce.webp) 16;
+    background-image: url(backgrounds/bodyhint.webp);
+    background-size: cover;
+}
+
+.marqhint {
+    border-image: url(backgrounds/border4nonbryce.webp) 16;
+    background-image: url(backgrounds/marqueenonbryce.webp);
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 8px rgb(90, 90, 90);
+}
+
 /* --= Hyperlink Styles =-- */
 .texta:link {
     color: rgb(180, 180, 255);
@@ -237,7 +355,7 @@
 }
 
 .game:link {
-    color: rgb(196, 253, 255);
+    color: rgb(207, 196, 255);
 }
 
 .section:link {
@@ -254,6 +372,10 @@
 
 .section:visited {
     color: rgb(196, 255, 235);
+}
+
+.game:visited {
+    color: rgb(207, 196, 255);
 }
 
 .trophies:visited {

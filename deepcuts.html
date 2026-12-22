@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/altpagestyles.css">
+    <title>Deep Cuts Gallery - sr64dd</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <style>
+        body {
+            background-image: url(assets/backgrounds/bgdeepgallery.webp);
+        }
+        .stackers {
+            padding-top: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .framedpicture {
+            padding-bottom: 4px;
+        }
+
+        .content {
+            height: 430px;
+            min-height: 400px;
+            background-image: url(assets/backgrounds/deepgallerybg.webp);
+        }
+
+        .gallery {
+            height: 300px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+            display: flex;
+            flex-wrap: nowrap;
+            position: relative;
+            margin-top: 40px;
+            padding-bottom: 86px;
+            align-items: flex-start;
+            align-items: center;
+            -webkit-mask-image: linear-gradient(to right, transparent, black, black, black, black, black, black, black, black, black, black, black, black, black, transparent);
+            mask-image: linear-gradient(to right, transparent, black, black, black, black, black, black, black, black, black, black, black, black, black, transparent);
+        }
+
+        .gallery::-webkit-scrollbar {
+            width: 32px;
+            height: 24px;
+            background: transparent;
+        }
+
+        .gallery::-webkit-scrollbar-track,
+        .gallery::-webkit-scrollbar-track-piece,
+        .gallery::-webkit-scrollbar-corner {
+            background: transparent;
+            border: none;
+        }
+
+        .gallery::-webkit-scrollbar-thumb {
+            border-style: solid;
+            border-color: transparent;
+            background-clip: padding-box;
+            border-width: 32px; 
+            width: 34px;
+            height: 26px;
+            border-image-source: url('assets/scrollbar/scrollthumbgallery.webp');
+            border-image-slice: 13 fill;
+            border-image-repeat: stretch; 
+        }
+
+        .gallery::-webkit-scrollbar-thumb:hover {
+            border-image-source: url('assets/scrollbar/scrollthumbgalleryhover.webp');
+        }
+
+        .framedpicture {
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
+            border: 10px solid transparent;
+            border-image: url(assets/backgrounds/paintingborder.webp) 10;
+            flex-shrink: 0;
+            width: auto;
+            height: auto;
+            box-sizing: border-box;
+            margin-left: 44px;
+            max-height: 250px;
+            padding: 0;
+        }
+
+        .framedmulti {
+            border-image: url(assets/backgrounds/goldpaintingborder.webp) 10;
+        }
+
+        .picture {
+            flex-shrink: 0;
+            width: auto;
+            height: auto;
+            box-sizing: border-box;
+            margin-left: 44px;
+            margin-top: 70px;
+        }
+
+        .picturedesc {
+            width: 700px;
+            position: absolute;
+            text-align: center;
+            left: 40px;
+            color: rgb(201, 251, 255);
+            top: 416px;
+        }
+
+        .picturesign {
+            max-height: 300px;
+            min-width: 500px;
+            text-align: center;
+            color: rgb(193, 248, 255);
+            padding-left: 40px;
+            padding-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="page" class="page">
+        <div id="leftside">
+            <div id="logo" class="logo">
+                <img src="assets/images/sr64decalhidden.webp" width="240px" height="240px" draggable="false">
+            </div>
+            <aside id="sidebar" class="sidebar">
+
+            </aside>
+        </div>
+        <main id="rightside" class="rightside">
+            <div id="marquee" class="marq marqdeepgall">
+                <div id="marq1" class="marquee__item">
+                </div>
+            </div>
+            <div id="content" class="content contentdeepgall">
+                <div id="gallery" class="gallery">
+
+                    <!-- Post CTC -->
+                    <div class="picturesign">Welcome to the Deep Cut Renders Gallery! This is a collection of miscellaneous art and renders I've made that aren't really part of the main collection or don't relate to it.
+                        <br><br>A lot of these are from unfinished animation projects that I gave up on because I wasn't skilled enough to realise them the way I wanted. I plan to revisit them sometime and when I do they'll likely be removed from this gallery.
+                        <br><br>Like the Gallery, I'd recommend clicking with the mousewheel over the gallery and moving your mouse to navigate. Or you can Shift-Scroll to navigate too. There is a scrollbar at the bottom but it's... actually pretty thick.</div>
+                    <img loading="lazy" style="margin-top: 200px;" class="picture" src="assets/backgrounds/deepgallerypillarguide.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('A background render of an alley intended for an animation involving robots dancing to music from a beatbox. To get materials with random darker parts plug a cloud texture into the ambient value!')" class="framedpicture" src="assets/gallery/deep/alley.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('My initial attempts at making a POV-Ray render for Cruising the Canyon. It didn\'t take long for me to realise I was way out of my depth, but then again I may just be impatient.')" class="framedpicture" src="assets/gallery/deep/an.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('The bus stop two very enthusiastic art enjoyers sit on in an unfinished animation. When one\'s game boy runs out of battery, the other offers their earbud. How sweet!')" class="framedpicture" src="assets/gallery/deep/bgscene.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('A screensaver I was trying to make using Blender Game Engine. It didn\'t work, however it did make for decent background material for CTC!')" class="framedpicture" src="assets/gallery/deep/blender.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('...I don\'t even know... I guess it\'s the hinge of a DS...')" class="framedpicture" src="assets/gallery/deep/Blue.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) The render Chase shows to Hal and Lola titled \'Rubble Rain Down.\' Chase is very proud of it, though Lola and Hal see it more as a joke. Until Chase reveals the money he got for making it...')" class="framedpicture" src="assets/gallery/deep/renderproper.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is Lola\'s room, or at least a very early detail-less rendition of it. In case you were wondering, the original idea for the animation was focused on Lola, so a lot of these Arecaceby renders relate to her.')" class="framedpicture" src="assets/gallery/deep/promo_lolasroom1.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is Lola\'s house from the front. I made the revised version of CTC after I stopped working on Arecaceby and was going to use this render for the grass page since it uses David Brinnen\'s terrain grass method.')" class="framedpicture" src="assets/gallery/deep/grass.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is where the gang has their lunch! In the pilot, Hal comes to the table with a few freebies due to his newly found fame. Chase is obviously jealous, and Lola is caught in the middle.')" class="framedpicture" src="assets/gallery/deep/canteen.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is the classroom. Not much happens here, though this is where Hal discovers his newly acquired fame as Chase watches on in shock.')" class="framedpicture" src="assets/gallery/deep/classroom.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is the park where the gang hangs out. Chase and Hal happened to be swarmed by a group of friends who are new fans of Hal. One of them happens to be the daughet of the ice cream man. Neat!')" class="framedpicture" src="assets/gallery/deep/park.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) Hal sabotages Chase by posting this on his art account. The title of the post reads... well it\'s too small to tell, however it isn\'t very flattering. The dick on the page says enough.')" class="framedpicture" src="assets/gallery/deep/so raw its dangerous.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) My self portrait! Just kidding, it\'s one of the beautiful artwork in Chase\'s class. I wonder who it could be...')" class="framedpicture" src="assets/gallery/deep/artworki.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('A surreal abode inhabited by weird shrimp-looking creatures. I made a song for it but the animation never came to be, though both the place and the creature were reused for Olive Emporium Crisis (the really big one).')" class="framedpicture" src="assets/gallery/deep/psych.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('Yet another abandoned idea for an animation, this time based on Windows XP. Can you guess what killed the idea (hint, it rhymes with \'choice facting\').')" class="framedpicture" src="assets/gallery/deep/ref.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('A modified version of Hub Nebula planned to host a party for the release of CTC! All your favourite characters were coming... except Supreno. I wonder why...')" class="framedpicture" src="assets/gallery/deep/retrohangoutfar.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('These were in a folder called DSHuds in my documents folder, there\'s nothing else there so I have nothing to go off. Who knows what these could have been made for?')" class="framedpicture" src="assets/gallery/deep/Rusted.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(RIAFOTW) This was Martar\'s old place. I always imagined Martar living with the other three robots, but I tried my hand with a huge apartment and instead settles on a shitty ap. Then I made Martar and Mono roomies so he got a much larger room.')" class="framedpicture" src="assets/gallery/deep/shittyap.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(RIAFOTW) A redesign of Martar\'s apartment after I realised the original design was way too cramped to do anything in.')" class="framedpicture" src="assets/gallery/deep/apartmen.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('Yea there\'s another one of these... I still don\' even know.')" class="framedpicture" src="assets/gallery/deep/Destroyed.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('I\'ve always been a fan of weird error screens... saying that like it\'s an established niche or something. There\'s just something eerie about being told your console shit itself with the simplest colours in the back.')" class="framedpicture" src="assets/gallery/deep/error.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('An alteration on one of the Celebrations 100 used when I was testing fish eye lenses! Needless to say, it was a success.')" class="framedpicture" src="assets/gallery/deep/fisheyelenstest.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('...it\'s because he was sick! While the gang get to celebrate and party all night Supreno\'s stuck at home withering away. He calls Jami asking about the party. She assure\'s him the party\'s nothing without him. She then hangs up to down a bottle of whiskey.')" class="framedpicture" src="assets/gallery/deep/suprenosick.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('The Land of No Withering - This was one of the first animations I made in Bryce. The scenery is nice but the waterfall isn\'t too hot. I don\'t know where the video of it is, much like the rest of my first renders.')" class="framedpicture" src="assets/gallery/deep/thelandofnowithering.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('I had an idea to create renders based on those warning signs you see at airports that list stuff you can\'t have like acid and nukes and crazy shit like that. That\'s what inspired me to make the Nuke render. Then I tried to make one for toxicity I had pictured in my head. I couldn\'t get the smoke quite right, so it remains like this!')" class="framedpicture" src="assets/gallery/deep/toxicbox16by9.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('This character is based off of the cultist. I just gave her hair, regular eyes, and changed the colours a bit. I don\'t know what she was going to be used for, but it was probably animations.')" class="framedpicture" src="assets/gallery/deep/Untitled.webp" draggable="false">
+                    <img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('(Arecaceby) This is just the world map! ...what\'s that? There\'s something missing? Unfortunately you are mistaken. You may have believed you were in some other corner of the earth, but instead you were here! Right in Australia! And you thought Australia was a fake country... shut up, get real, hope you like the west side of the country.')" class="framedpicture" src="assets/gallery/deep/World Map.webp" draggable="false">
+                    
+                    <a href="indexold.html"><img loading="lazy" style="margin-top: 73px;" class="picture" src="assets/backgrounds/galleryomake.webp" draggable="false"></a>
+                </div>
+                <i><span id="picturedescription" class="picturedesc"> </span></i>
+            </div>
+        </main>
+    </div>
+</body>
+<script>
+    var safeMarquee = false
+    var includeMusicPlayer = true
+
+    function changeDesc(desc) {
+        document.getElementById("picturedescription").innerHTML = desc
+    }
+</script>
+<script src="assets/marqueelogic.js"></script>
+<script src="assets/sidebarcomponent.js"></script>
+<script src="assets/musicplayerlogic.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</html>
+
+<!--
+
+Pillar <img loading="lazy" style="margin-top: 200px;" class="picture" src="assets/backgrounds/gallerypillar.webp" draggable="false">
+
+
+<img loading="lazy" onmouseleave="changeDesc('')" onmouseenter="changeDesc('Super Vinyl 64 - depicting various renders in it too!')" class="framedpicture" src="assets/gallery/vinyl.webp" draggable="false">
+<video onmouseleave="changeDesc('')" onmouseenter="changeDesc('Hidden Album Covers from the previous render.')" class="framedpicture framedmulti" autoplay loop muted playsinline src="assets/gallery/albumcovers.webm"></video>
+
+
+-->

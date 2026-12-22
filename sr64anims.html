@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noai">
+    <meta name="bingbot" content="noai">
+    <meta name="anthropic-ai" content="noai">
+    <meta name="openai" content="noai">
+    <meta name="perplexity-ai" content="noai">
+    <meta http-equiv="Cache-control" max-age=3600>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/altpagestyles.css">
+    <title>SR64 Animations - sr64dd</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <style>
+        body {
+            background-image: url(assets/backgrounds/bgsr64anim.webp);
+        }
+
+        .rightside {
+            width: 392px;
+            text-align: center;
+        }
+
+        .content {
+            margin: 0;
+            padding: 6px 0 6px 0;
+        }
+
+        .snow {
+            display: none;
+        }
+
+        .telescreen {
+            width: 350px;
+            height: 350px;
+        }
+
+        .bottomselector {
+            background-image: linear-gradient(black, rgb(18, 44, 18));
+            height: 45px;
+            width: 100%;
+            position: relative;
+            bottom: -18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div id="page" class="page">
+        <div id="leftside">
+            <div id="logo" class="logo">
+                <img src="assets/images/sr64decalhidden.webp" width="240px" height="240px" draggable="false">
+            </div>
+            <aside id="sidebar" class="sidebar"></aside>
+        </div>
+        <main id="rightside" class="rightside">
+            <div id="marquee" class="marq marqsr64anim">
+                <div id="marq1" class="marquee__item">
+                </div>
+            </div>
+            <div id="content" class="content contentsr64anim">
+                <video id="tele" class="telescreen" src="assets/images/sr64animswaiting.webm" muted autoplay loop></video>
+                <div class="bottomselector">
+                    <b onclick="changeAnim(-1)"><</b>
+                    <span>Click an arrow to change Animation</span>
+                    <b onclick="changeAnim(1)">></b>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+<script>
+    var safeMarquee = false
+    var startedViewing = false
+    var animationList = [
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/art.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/beach.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/bigboos.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/clouds.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/donut.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/factory.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/freeze.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/hightower.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/icicle.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/iciclenew.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/implode.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/jami.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/lean.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/martar.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/mirror.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/n64.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/obama.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/pillar.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/popcorn.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/program.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/ps.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/skygrid.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/space.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/strigoi.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/time.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/torusold.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/torusnew.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/variants.webm",
+        "https://file.garden/aqpxu2Xqr5_e-KgS/sr64anim/vatt.webm"
+    ]
+    var currentAnimation = -1
+
+    function changeAnim(amount) {
+        if (startedViewing && amount == 1) {
+            amount = 0
+        }
+        currentAnimation += amount
+        if (currentAnimation >= animationList.length) {currentAnimation = 0}
+        else if (currentAnimation <= -1) {currentAnimation = animationList.length - 1}
+        document.getElementById("tele").src = animationList[currentAnimation]
+        document.getElementById("tele").muted = false
+        document.title = `(${currentAnimation}) SR64 Animations - sr64dd`
+    }
+</script>
+<script src="assets/marqueelogic.js"></script>
+<script src="assets/sidebarcomponent.js"></script>
+
+</html>

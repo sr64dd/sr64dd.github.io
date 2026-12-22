@@ -1,0 +1,46 @@
+<style>
+
+body {
+    background-color: black;
+    color: white;
+}
+
+.titletext {
+    font-size: 50px;
+}
+
+.cutline {
+    width: 20%;
+    height: 2px;
+    border-color: white;
+    background-color: white;
+}
+
+.borderedimage {
+  border: 2px solid white;
+}
+
+a {
+  color: rgb(157, 191, 255);
+}
+</style>
+
+<h1 class="titletext">Super Render 64</h1>
+<h4>A hub for Bryce things and... other things... I guess...</h4>
+<div class="cutline"></div>
+<h1 id="announcement">WHAT'S HOT!!!</h1>
+<h3><a href="https://github.com/sr64dd/sr64dd.github.io/releases/download/Goodies/It.s.a.Mistake.-.3DS.Theme.zip">It's a Mistake (3DS Theme)</a></h3>
+<img class="borderedimage" src="assets/images/preview.png"/>
+
+<script>
+
+function blinktext() {
+  var f = document.getElementById('announcement');
+  setInterval(function() {
+    f.style.visibility = (f.style.visibility == 'hidden' ? '' : 'hidden');
+  }, 400);
+}
+
+</script>
+
+<body onload="blinktext();"></body>
